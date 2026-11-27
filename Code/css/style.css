@@ -1185,3 +1185,22 @@ h3{ font-size:clamp(1.15rem,1.05rem + .4vw,1.35rem); }
   display:block; font-family:var(--f-display); font-size:1.08rem; font-weight:700;
   line-height:1.4; color:var(--ink);
 }
+
+/* ── gallery sub-album: brochure release (two photos) ──────── */
+.gal-sub{
+  margin-top:clamp(3rem,6vw,4.5rem); padding-top:clamp(2.2rem,4.5vw,3.2rem);
+  border-top:1px solid var(--line-2); text-align:center;
+}
+.gal-sub__title{
+  display:flex; align-items:center; justify-content:center; gap:.85rem;
+  color:var(--ink); margin-bottom:.4rem;
+}
+.gal-sub__title::before,.gal-sub__title::after{
+  content:''; flex:0 0 auto; width:32px; height:1px; background:var(--gold-soft);
+}
+.gal-sub__lede{ color:var(--ink-2); font-size:.95rem; margin-bottom:clamp(1.4rem,3vw,2rem); }
+/* One row, equal heights, nothing cropped away beyond the thumbs:
+   flex-grow follows each tile's aspect ratio (4:3 = 16/12, 3:4 = 9/12). */
+.gal--pair{ display:flex; max-width:820px; margin-inline:auto; }
+.gal--pair .gal__it:first-child{ flex:16 1 0; min-width:0; aspect-ratio:4/3; }
+.gal--pair .gal__it:last-child{ flex:9 1 0; min-width:0; aspect-ratio:auto; }
